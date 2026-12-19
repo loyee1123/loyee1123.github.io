@@ -7,6 +7,42 @@ redirect_from:
 ---
 {%- assign author = site.author -%}
 
+<div class="deco deco--left" aria-hidden="true">
+  <i class="st st--b" style="left:64px;top:96px"></i>
+  <i class="st st--w" style="left:96px;top:96px"></i>
+  <i class="st st--w" style="left:64px;top:128px"></i>
+  <i class="st st--b" style="left:32px;top:128px"></i>
+  <i class="st st--b" style="left:96px;top:160px"></i>
+  <i class="st st--w" style="left:128px;top:288px"></i>
+  <i class="st st--b" style="left:64px;top:384px"></i>
+  <i class="st st--w" style="left:96px;top:416px"></i>
+  <i class="st st--b" style="left:64px;top:448px"></i>
+  <i class="st st--w" style="left:32px;top:608px"></i>
+  <i class="st st--b" style="left:96px;top:672px"></i>
+  <i class="st st--b" style="left:64px;top:704px"></i>
+  <i class="st st--w" style="left:96px;top:704px"></i>
+  <i class="st st--b" style="left:32px;top:864px"></i>
+  <i class="st st--w" style="left:128px;top:928px"></i>
+</div>
+<div class="deco deco--right" aria-hidden="true">
+  <i class="st st--w" style="right:96px;top:64px"></i>
+  <i class="st st--b" style="right:64px;top:192px"></i>
+  <i class="st st--b" style="right:96px;top:192px"></i>
+  <i class="st st--w" style="right:96px;top:224px"></i>
+  <i class="st st--w" style="right:64px;top:224px"></i>
+  <i class="st st--b" style="right:32px;top:224px"></i>
+  <i class="st st--b" style="right:128px;top:352px"></i>
+  <i class="st st--w" style="right:64px;top:512px"></i>
+  <i class="st st--b" style="right:96px;top:544px"></i>
+  <i class="st st--w" style="right:64px;top:576px"></i>
+  <i class="st st--b" style="right:32px;top:736px"></i>
+  <i class="st st--w" style="right:96px;top:800px"></i>
+  <i class="st st--b" style="right:64px;top:832px"></i>
+  <i class="st st--b" style="right:96px;top:960px"></i>
+</div>
+<div class="progress" aria-hidden="true"><span class="progress__stone" id="progress-stone"></span></div>
+<a class="totop" href="#about" id="totop">Top</a>
+
 <nav class="sidenav" aria-label="Sections">
   <a href="#about" class="is-active">About</a>
   <a href="#news">News</a>
@@ -91,6 +127,10 @@ redirect_from:
     secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs.length - 1;
     links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var f = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+    document.getElementById('progress-stone').style.top = (f * 100) + '%';
+    document.getElementById('totop').classList.toggle('is-visible', window.scrollY > 400);
   }
   window.addEventListener('scroll', spy, { passive: true });
   spy();
