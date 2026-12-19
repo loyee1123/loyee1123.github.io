@@ -143,6 +143,40 @@ section > p { margin: 0 0 8px; color: var(--ink); }
 .hobbies { list-style: none; margin: 16px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--heritage); font-weight: 500; font-size: 15px; }
 .hobbies .icon { width: 1.25em; height: 1.25em; vertical-align: -0.24em; }
 
+/* ---------- Guitar strings and piano keys ---------- */
+.music { display: grid; grid-template-columns: 1fr 360px; gap: 44px; align-items: end; margin-top: 40px; }
+.music__label { margin: 0 0 12px; font-size: 14.5px; color: var(--muted); }
+.music__label .icon { color: var(--heritage); width: 1.2em; height: 1.2em; vertical-align: -0.22em; }
+.strings { position: relative; padding: 8px 0 24px; }
+.frets { position: absolute; left: 20px; right: 0; top: 8px; bottom: 24px; background: linear-gradient(180deg, #F7FAFE, #EEF4FB); border-radius: 0 4px 4px 0; }
+.fret { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #B9CDE6; border-radius: 1px; }
+.fret--nut { width: 4px; margin-left: -2px; background: var(--heritage); }
+.fret__num { position: absolute; bottom: -20px; transform: translateX(-50%); font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fret__dot { position: absolute; top: 50%; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--spirit); opacity: .55; }
+.fret__dot--double { top: 25%; box-shadow: 0 66px 0 var(--spirit); }
+.finger { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--heritage); box-shadow: 0 0 0 3px rgba(104, 172, 229, .45); animation: finger .7s ease-out forwards; pointer-events: none; z-index: 2; }
+@keyframes finger { 0% { opacity: 1; transform: scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: scale(.6); } }
+.string { position: relative; z-index: 1; height: 22px; display: flex; align-items: center; cursor: pointer; }
+.string__name { width: 20px; font-size: 11.5px; font-weight: 600; color: var(--spirit); }
+.string__wire { flex: 1; height: 1px; background: linear-gradient(90deg, var(--heritage), #5E86C4 60%, var(--heritage)); border-radius: 2px; transform-origin: center; }
+.string--2 .string__wire { height: 1.3px; } .string--3 .string__wire { height: 1.7px; }
+.string--4 .string__wire { height: 2.1px; } .string--5 .string__wire { height: 2.6px; } .string--6 .string__wire { height: 3.1px; }
+.string.is-plucked .string__wire { animation: pluck .5s ease-out; }
+@keyframes pluck {
+  0% { transform: translateY(0) scaleY(1); }
+  12% { transform: translateY(-3px) scaleY(2.2); } 28% { transform: translateY(2.4px) scaleY(1.9); }
+  44% { transform: translateY(-1.7px) scaleY(1.6); } 60% { transform: translateY(1.1px) scaleY(1.3); }
+  78% { transform: translateY(-.5px) scaleY(1.1); } 100% { transform: translateY(0) scaleY(1); }
+}
+.keys { position: relative; display: flex; height: 116px; border: 1px solid var(--heritage); border-radius: 0 0 8px 8px; overflow: hidden; background: var(--heritage); gap: 1px; touch-action: manipulation; }
+.key { flex: 1; margin: 0; padding: 0; border: 0; background: #fff; cursor: pointer; transition: background .08s; }
+.key:hover { background: var(--tint); }
+.key.is-down { background: #CFE3F6; }
+.key--black { position: absolute; top: 0; flex: none; width: 4.4%; height: 62%; margin-left: -2.2%; background: var(--heritage); border-radius: 0 0 4px 4px; z-index: 1; }
+.key--black:hover { background: #1A4A99; }
+.key--black.is-down { background: var(--spirit); }
+@media (prefers-reduced-motion: reduce) { .string.is-plucked .string__wire { animation: none; } }
+
 /* ---------- Footer ---------- */
 .footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: right; }
 
@@ -157,4 +191,5 @@ section > p { margin: 0 0 8px; color: var(--ink); }
   .paper__img img { max-width: 360px; }
   .news li { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
   .beyond { grid-template-columns: 1fr; gap: 20px; }
+  .music { grid-template-columns: 1fr; gap: 28px; }
 }

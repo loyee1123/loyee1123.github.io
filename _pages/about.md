@@ -102,21 +102,137 @@ redirect_from:
   <h2>Off the clock</h2>
   <div class="beyond">
     <div class="beyond__text">
-      <p>Away from the keyboard I play <strong>Go</strong>, which taught me more about patience and reading ahead than any course did. I also play <strong>soccer</strong> and <strong>basketball</strong>, and in winter I head for the mountains to <strong>ski</strong>.</p>
+      <p>Away from the keyboard I play <strong>Go</strong> at 5 dan, and it has taught me more about patience and reading ahead than any course did. I also play <strong>soccer</strong> and <strong>basketball</strong>, <strong>ski</strong>, and love playing the <strong>guitar</strong> and the <strong>piano</strong>.</p>
       <ul class="hobbies">
         <li>{% include icon.html name="go" %}Go</li>
         <li>{% include icon.html name="soccer" %}Soccer</li>
         <li>{% include icon.html name="basketball" %}Basketball</li>
         <li>{% include icon.html name="ski" %}Skiing</li>
+        <li>{% include icon.html name="guitar" %}Guitar</li>
+        <li>{% include icon.html name="piano" %}Piano</li>
       </ul>
-      <p>If you play Go too, the board is yours. Black moves first.</p>
+      <p>You are welcome to play a game with me any time. Until then, the board is yours: black moves first, and every stone carries its move number, like a game record.</p>
       <p class="beyond__status"><span id="go-turn">Black to play</span> · <span id="go-caps">Captures 0 : 0</span> · <button type="button" id="go-reset">Clear board</button></p>
     </div>
     <div class="beyond__board">
       <svg id="go" viewBox="0 0 200 200" role="img" aria-label="A 19 by 19 Go board you can play on"></svg>
     </div>
   </div>
+
+  <div class="music">
+    <div class="music__guitar">
+      <p class="music__label">{% include icon.html name="guitar" %}Six strings, twelve frets. Press a fret to play that note.</p>
+      <div class="strings" id="strings">
+        <div class="frets" id="frets" aria-hidden="true"></div>
+        {% assign names = "E,B,G,D,A,E" | split: "," %}
+        {% for n in names %}<div class="string string--{{ forloop.index }}" data-string="{{ forloop.index0 }}"><span class="string__name">{{ n }}</span><span class="string__wire"></span></div>{% endfor %}
+      </div>
+    </div>
+    <div class="music__piano">
+      <p class="music__label">{% include icon.html name="piano" %}Two octaves. Play something.</p>
+      <div class="keys" id="keys"></div>
+    </div>
+  </div>
 </section>
+
+<script>
+(function () {
+  // A small playable guitar and piano. Sound starts only after the visitor interacts.
+  var ctx = null;
+  function audio() {
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; ctx = new AC(); }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx.state === 'running' ? ctx : null;
+  }
+  ['pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, audio, { passive: true }); });
+
+  // Guitar: Karplus-Strong plucked string
+  var cache = {}, order = [];
+  function pluck(freq) {
+    var ac = audio(); if (!ac) return;
+    var key = freq.toFixed(2), buf = cache[key];
+    if (!buf) {
+      var sr = ac.sampleRate, len = Math.floor(sr * 1.8), N = Math.round(sr / freq);
+      buf = ac.createBuffer(1, len, sr);
+      var d = buf.getChannelData(0), i;
+      for (i = 0; i < N; i++) d[i] = Math.random() * 2 - 1;
+      for (i = N + 1; i < len; i++) d[i] = 0.4975 * (d[i - N] + d[i - N - 1]);
+      cache[key] = buf; order.push(key);
+      if (order.length > 30) delete cache[order.shift()];
+    }
+    var src = ac.createBufferSource(), g = ac.createGain();
+    src.buffer = buf; g.gain.value = 0.32; src.connect(g); g.connect(ac.destination); src.start();
+  }
+  var open = [329.63, 246.94, 196.00, 146.83, 110.00, 82.41]; // E4 B3 G3 D3 A2 E2, top to bottom
+  var FRETS = 12, NUT = 20; // NUT: width in px of the label column, left of it is the open string
+  function fretPos(n) { return (1 - Math.pow(2, -n / 12)) / 0.5; } // 0..1 across twelve frets, real spacing
+  var fretsEl = document.getElementById('frets');
+  for (var n = 0; n <= FRETS; n++) {
+    var line = document.createElement('span');
+    line.className = 'fret' + (n === 0 ? ' fret--nut' : ''); line.style.left = (fretPos(n) * 100) + '%';
+    fretsEl.appendChild(line);
+    if (n > 0) {
+      var mid = (fretPos(n - 1) + fretPos(n)) / 2 * 100;
+      var num = document.createElement('span'); num.className = 'fret__num'; num.style.left = mid + '%'; num.textContent = n; fretsEl.appendChild(num);
+      if (n === 3 || n === 5 || n === 7 || n === 9 || n === 12) {
+        var dot = document.createElement('span'); dot.className = 'fret__dot' + (n === 12 ? ' fret__dot--double' : ''); dot.style.left = mid + '%'; fretsEl.appendChild(dot);
+      }
+    }
+  }
+  function fretAt(el, clientX) {
+    var r = el.getBoundingClientRect(), rel = (clientX - r.left - NUT) / (r.width - NUT);
+    if (!(rel > 0)) return 0;
+    return Math.max(1, Math.min(FRETS, Math.ceil(-12 * Math.log(1 - Math.min(rel, 1) * 0.5) / Math.LN2 - 1e-9)));
+  }
+  [].forEach.call(document.querySelectorAll('.string'), function (el) {
+    function go(e) {
+      var f = fretAt(el, e.clientX);
+      pluck(open[+el.getAttribute('data-string')] * Math.pow(2, f / 12));
+      el.classList.remove('is-plucked'); void el.offsetWidth; el.classList.add('is-plucked');
+      var old = el.querySelector('.finger'); if (old) old.remove();
+      if (f > 0) {
+        var fg = document.createElement('span'); fg.className = 'finger';
+        fg.style.left = 'calc(' + NUT + 'px + (100% - ' + NUT + 'px) * ' + ((fretPos(f - 1) + fretPos(f)) / 2) + ')';
+        el.appendChild(fg); setTimeout(function () { fg.remove(); }, 700);
+      }
+    }
+    el.addEventListener('pointerenter', go);
+    el.addEventListener('pointerdown', go);
+  });
+
+  // Piano: C4 to B5
+  function note(midi) {
+    var ac = audio(); if (!ac) return;
+    var f = 440 * Math.pow(2, (midi - 69) / 12), t = ac.currentTime, g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.28, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 1.4);
+    g.connect(ac.destination);
+    [[1, 'triangle', 1], [2, 'sine', 0.25], [3, 'sine', 0.08]].forEach(function (h) {
+      var o = ac.createOscillator(), hg = ac.createGain();
+      o.type = h[1]; o.frequency.value = f * h[0]; hg.gain.value = h[2];
+      o.connect(hg); hg.connect(g); o.start(t); o.stop(t + 1.45);
+    });
+  }
+  var keys = document.getElementById('keys'), whites = [0, 2, 4, 5, 7, 9, 11], blackAfter = { 0: 1, 1: 3, 3: 6, 4: 8, 5: 10 };
+  for (var oct = 0; oct < 2; oct++) whites.forEach(function (semi, i) {
+    var w = document.createElement('button');
+    w.type = 'button'; w.className = 'key'; w.setAttribute('data-midi', 60 + oct * 12 + semi); w.setAttribute('aria-label', 'Piano key');
+    keys.appendChild(w);
+    if (blackAfter[i] !== undefined) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'key key--black'; b.setAttribute('data-midi', 60 + oct * 12 + blackAfter[i]); b.setAttribute('aria-label', 'Piano key');
+      b.style.left = ((oct * 7 + i + 1) / 14 * 100) + '%';
+      keys.appendChild(b);
+    }
+  });
+  keys.addEventListener('pointerdown', function (e) {
+    var k = e.target.closest('.key'); if (!k) return;
+    note(+k.getAttribute('data-midi'));
+    k.classList.add('is-down'); setTimeout(function () { k.classList.remove('is-down'); }, 160);
+  });
+})();
+</script>
 
 <script>
 (function () {
@@ -141,7 +257,7 @@ redirect_from:
 (function () {
   var N = 19, P = 10, O = 10, NS = 'http://www.w3.org/2000/svg';
   var svg = document.getElementById('go'), turnEl = document.getElementById('go-turn'), capEl = document.getElementById('go-caps');
-  var board, turn, caps, last;
+  var board, nums, move, turn, caps, last;
   function el(name, attrs) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
   function at(x) { return O + x * P; }
   function group(x, y) {
@@ -161,16 +277,16 @@ redirect_from:
   }
   function play(x, y) {
     if (board[y][x]) return;
-    board[y][x] = turn;
+    board[y][x] = turn; nums[y][x] = move + 1;
     var other = 3 - turn, taken = 0;
     [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) {
       var nx = x + d[0], ny = y + d[1];
       if (nx < 0 || ny < 0 || nx >= N || ny >= N || board[ny][nx] !== other) return;
       var g = group(nx, ny);
-      if (g.libs === 0) g.stones.forEach(function (s) { board[s[1]][s[0]] = 0; taken++; });
+      if (g.libs === 0) g.stones.forEach(function (s) { board[s[1]][s[0]] = 0; nums[s[1]][s[0]] = 0; taken++; });
     });
-    if (!taken && group(x, y).libs === 0) { board[y][x] = 0; return; } // no suicide
-    caps[turn] += taken; last = [x, y]; turn = other; draw();
+    if (!taken && group(x, y).libs === 0) { board[y][x] = 0; nums[y][x] = 0; return; } // no suicide
+    move++; caps[turn] += taken; last = [x, y]; turn = other; draw();
   }
   function draw() {
     while (svg.firstChild) svg.removeChild(svg.firstChild);
@@ -184,18 +300,22 @@ redirect_from:
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
       if (board[y][x]) {
         svg.appendChild(el('circle', { cx: at(x), cy: at(y), r: 4.5, fill: board[y][x] === 1 ? '#002D72' : '#fff', stroke: '#002D72', 'stroke-width': .5 }));
-        if (last && last[0] === x && last[1] === y) svg.appendChild(el('circle', { cx: at(x), cy: at(y), r: 1.5, fill: '#68ACE5' }));
+        var isLast = last && last[0] === x && last[1] === y, n = nums[y][x];
+        if (isLast) svg.appendChild(el('circle', { cx: at(x), cy: at(y), r: 5.4, fill: 'none', stroke: '#68ACE5', 'stroke-width': .9 }));
+        var t = el('text', { x: at(x), y: at(y) + (n > 99 ? 1.25 : 1.55), 'text-anchor': 'middle', 'font-size': n > 99 ? 3.5 : 4.4, 'font-weight': 600, 'font-family': 'Inter, Arial, sans-serif', fill: board[y][x] === 1 ? '#fff' : '#002D72', 'pointer-events': 'none' });
+        t.textContent = n; svg.appendChild(t);
       } else {
         var hit = el('rect', { x: at(x) - P / 2, y: at(y) - P / 2, width: P, height: P, fill: 'transparent', 'class': 'go-hit' });
         (function (x, y) { hit.addEventListener('click', function () { play(x, y); }); })(x, y);
         svg.appendChild(hit);
       }
     }
-    turnEl.textContent = (turn === 1 ? 'Black' : 'White') + ' to play';
+    turnEl.textContent = 'Move ' + (move + 1) + ' · ' + (turn === 1 ? 'Black' : 'White') + ' to play';
     capEl.textContent = 'Captures ' + caps[1] + ' : ' + caps[2];
   }
   function reset() {
-    board = []; for (var y = 0; y < N; y++) { board.push([]); for (var x = 0; x < N; x++) board[y].push(0); }
+    board = []; nums = []; move = 0;
+    for (var y = 0; y < N; y++) { board.push([]); nums.push([]); for (var x = 0; x < N; x++) { board[y].push(0); nums[y].push(0); } }
     turn = 1; caps = { 1: 0, 2: 0 }; last = null; draw();
   }
   document.getElementById('go-reset').addEventListener('click', reset);
