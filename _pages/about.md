@@ -7,7 +7,14 @@ redirect_from:
 ---
 {%- assign author = site.author -%}
 
-<header class="intro">
+<nav class="sidenav" aria-label="Sections">
+  <a href="#about" class="is-active">About</a>
+  <a href="#news">News</a>
+  <a href="#research">Research</a>
+  <a href="#beyond">Off the clock</a>
+</nav>
+
+<header class="intro" id="about">
   <div class="intro__text">
     <h1>{{ author.name }}</h1>
 {% capture intro %}{% include_relative includes/intro.md %}{% endcapture %}
@@ -74,6 +81,21 @@ redirect_from:
     </div>
   </div>
 </section>
+
+<script>
+(function () {
+  var links = [].slice.call(document.querySelectorAll('.sidenav a'));
+  var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+  function spy() {
+    var y = window.scrollY + window.innerHeight * 0.35, cur = 0;
+    secs.forEach(function (s, i) { if (s.offsetTop <= y) cur = i; });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = secs.length - 1;
+    links.forEach(function (a, i) { a.classList.toggle('is-active', i === cur); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+  spy();
+})();
+</script>
 
 <script>
 (function () {

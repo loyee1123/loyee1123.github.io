@@ -28,6 +28,41 @@ strong { font-weight: 600; }
 
 .page { max-width: 860px; margin: 0 auto; padding: 64px 28px 48px; }
 
+/* ---------- Side decoration: a faint Go grid in the margins ---------- */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-image:
+    radial-gradient(circle at 16px 16px, rgba(0, 45, 114, .16) 1.6px, transparent 2px),
+    linear-gradient(rgba(0, 45, 114, .07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 45, 114, .07) 1px, transparent 1px);
+  background-size: 192px 192px, 32px 32px, 32px 32px;
+  background-position: 0 0, 0 16px, 16px 0;
+  -webkit-mask-image: linear-gradient(90deg, #000 0, transparent calc(50% - 470px), transparent calc(50% + 470px), #000 100%);
+          mask-image: linear-gradient(90deg, #000 0, transparent calc(50% - 470px), transparent calc(50% + 470px), #000 100%);
+}
+
+/* ---------- Side navigation (wide screens only) ---------- */
+.sidenav { display: none; }
+@media (min-width: 1280px) {
+  html { scroll-behavior: smooth; }
+  .sidenav {
+    display: flex; flex-direction: column; gap: 18px;
+    position: fixed; top: 50%; transform: translateY(-50%);
+    left: calc(50% - 430px - 190px); width: 150px;
+    font-size: 14px; font-weight: 500;
+  }
+  .sidenav::before { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--spirit); opacity: .6; }
+  .sidenav a { position: relative; padding-left: 26px; color: var(--muted); transition: color .15s; }
+  .sidenav a:hover { color: var(--heritage); text-decoration: none; }
+  .sidenav a::before {
+    content: ""; position: absolute; left: 0; top: 50%; width: 11px; height: 11px; margin-top: -5.5px;
+    border-radius: 50%; background: #fff; border: 1.5px solid var(--heritage); box-sizing: border-box; transition: background .15s;
+  }
+  .sidenav a.is-active { color: var(--heritage); font-weight: 600; }
+  .sidenav a.is-active::before { background: var(--heritage); }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
 /* ---------- Icons ---------- */
 .icon { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.16em; margin-right: .4em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .icon--fill { fill: currentColor; stroke: none; }
