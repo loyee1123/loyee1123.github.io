@@ -1,0 +1,16 @@
+# News, newest first. "text" supports Markdown. Keep it short: the whole list is shown.
+
+- date: "Dec 2026"
+  text: "[LeCor](https://arxiv.org/abs/2609.09477) is accepted at AAAI 2027 (Innovative Applications of AI). Two more papers are accepted at the AAAI 2027 Bridge *From Agent Benchmarks to Deployment Evidence* and the Workshop on *Trustworthy Evolution of AI Agents*."
+- date: "Nov 2026"
+  text: "Passed my DBO and became a Ph.D. candidate. Thank you to my committee!"
+- date: "Sep 2026"
+  text: "[LeCor](https://arxiv.org/abs/2609.09477) is on arXiv."
+- date: "Jun 2026"
+  text: "Our PET/CT tumor segmentation paper appears at IEEE ICHI 2026."
+- date: "Apr 2026"
+  text: "Our scale-aware curriculum learning paper appears at IEEE ISBI 2026."
+- date: "Dec 2025"
+  text: "Our MedSAM2 work on 4D CT was presented at RSNA 2025 and [featured in the RSNA Daily Bulletin](https://dailybulletin.rsna.org/en/2025/mon/mon09)."
+- date: "May 2025"
+  text: "Our review on LLMs and VLMs in lung cancer care is out in *Translational Lung Cancer Research*."

@@ -1,33 +1,31 @@
 ---
-layout: default
 ---
-
+{%- assign author = site.author -%}
 <!doctype html>
-<html lang="en" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    <div id="main" role="main">
-      {% include sidebar.html %}
-    
-      <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-        {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-        <div class="page__inner-wrap">
-          <section class="page__content" itemprop="text">
-            {{ content }}
-          </section>
-        </div>
-      </article>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <meta property="og:title" content="{{ site.title }}">
+  <meta property="og:description" content="{{ site.description | escape }}">
+  <meta property="og:image" content="{{ author.avatar | absolute_url }}">
+  <meta name="theme-color" content="#002D72">
+  <link rel="icon" href="{{ 'images/favicon.ico' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ 'images/apple-touch-icon.jpg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ 'assets/css/jhu.css' | relative_url }}">
+</head>
+<body>
+<div class="page">
+  {{ content }}
+  <footer class="footer">
+    © {{ site.time | date: "%Y" }} {{ author.name }} · Last updated {{ site.time | date: "%B %Y" }}
+  </footer>
+</div>
+{% if site.google_analytics_id %}{% include analytics.html %}{% endif %}
+</body>
 </html>

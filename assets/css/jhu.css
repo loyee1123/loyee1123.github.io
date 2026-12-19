@@ -1,0 +1,106 @@
+/* Yi Luo · homepage
+   Quiet single-column layout; Johns Hopkins Heritage Blue + Spirit (Blue Jay) Blue on white. */
+
+:root {
+  --heritage: #002D72;
+  --spirit: #68ACE5;
+  --tint: #F2F7FD;
+  --ink: #1B2333;
+  --muted: #667085;
+  --line: #E6EBF2;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: #fff; color: var(--ink);
+  font: 400 16px/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  border-top: 4px solid var(--heritage);
+}
+img { max-width: 100%; display: block; }
+a { color: var(--heritage); text-decoration: none; }
+a:hover { color: #2F7FCB; text-decoration: underline; text-underline-offset: 3px; }
+strong { font-weight: 600; }
+::selection { background: #D5E7F8; }
+
+.page { max-width: 860px; margin: 0 auto; padding: 64px 28px 48px; }
+
+/* ---------- Icons ---------- */
+.icon { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.16em; margin-right: .4em; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.icon--fill { fill: currentColor; stroke: none; }
+
+/* ---------- Intro ---------- */
+.intro { display: grid; grid-template-columns: 1fr 250px; gap: 52px; align-items: center; }
+.intro h1 {
+  margin: 0 0 18px; font: 600 44px/1.1 var(--serif); letter-spacing: -.01em; color: var(--heritage);
+}
+.intro p { margin: 0 0 14px; }
+.intro p a { border-bottom: 1px solid var(--spirit); }
+.intro p a:hover { text-decoration: none; border-bottom-color: var(--heritage); }
+.links { margin-top: 22px !important; display: flex; flex-wrap: wrap; gap: 6px 0; font-weight: 500; }
+.links a { border: 0 !important; }
+.links a { margin-right: 22px; white-space: nowrap; }
+.intro__photo img { width: 250px; height: 250px; object-fit: cover; border-radius: 50%; }
+
+/* ---------- Section headings ---------- */
+section { margin-top: 60px; }
+h2 {
+  margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line);
+  font: 600 26px/1.2 var(--serif); color: var(--heritage);
+}
+section > p { margin: 0 0 8px; color: var(--ink); }
+
+/* ---------- News ---------- */
+.news { list-style: none; margin: 0; padding: 0; }
+.news li { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 5px 0; }
+.news time { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+
+/* ---------- Papers ---------- */
+.papers { margin-top: 4px; }
+.paper {
+  display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: center;
+  padding: 14px 0;
+}
+.paper--noimg { grid-template-columns: 1fr; }
+.paper__img img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.paper p { margin: 0; }
+.paper__title { font: 600 18.5px/1.4 var(--serif); }
+.paper__title a { color: var(--heritage); }
+.paper__authors { margin-top: 5px !important; font-size: 15px; }
+.paper__venue { font-size: 15px; color: var(--muted); }
+.paper__note { color: #2F7FCB; font-weight: 500; }
+.paper__note::before { content: "· "; color: var(--muted); }
+.paper__links { font-size: 15px; font-weight: 500; }
+.paper__links a { margin-right: 16px; white-space: nowrap; }
+.paper__links .icon { color: var(--spirit); }
+
+/* ---------- Off the clock ---------- */
+.beyond { display: grid; grid-template-columns: 1fr 360px; gap: 44px; align-items: center; }
+.beyond p { margin: 0 0 12px; }
+.beyond__status { margin-top: 18px !important; font-size: 14.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.beyond__status button { border: 0; background: none; padding: 0; font: inherit; color: var(--heritage); cursor: pointer; }
+.beyond__status button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.beyond__board svg { width: 100%; max-width: 360px; height: auto; aspect-ratio: 1; display: block; }
+.go-hit { cursor: pointer; }
+
+.hobbies { list-style: none; margin: 16px 0 16px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--heritage); font-weight: 500; font-size: 15px; }
+.hobbies .icon { width: 1.25em; height: 1.25em; vertical-align: -0.24em; }
+
+/* ---------- Footer ---------- */
+.footer { margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); text-align: right; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .page { padding: 36px 20px 36px; }
+  .intro { grid-template-columns: 1fr; gap: 24px; }
+  .intro__photo { order: -1; }
+  .intro__photo img { width: 150px; height: 150px; }
+  .intro h1 { font-size: 36px; }
+  .paper { grid-template-columns: 1fr; gap: 14px; }
+  .paper__img img { max-width: 360px; }
+  .news li { grid-template-columns: 1fr; gap: 0; padding: 7px 0; }
+  .beyond { grid-template-columns: 1fr; gap: 20px; }
+}

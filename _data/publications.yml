@@ -1,0 +1,51 @@
+# Selected first-author papers, newest first.
+# image:     optional teaser figure, e.g. "images/papers/lecor.png" (about 4:3; anything wider than 600px is fine)
+# note:      optional short tag after the venue, e.g. "Oral"
+
+- title: "LeCor: Learning to Be Corrected by Meta-Learned Test-Time Training for Interactive 3D Lung-Tumour Segmentation"
+  url: "https://arxiv.org/abs/2609.09477"
+  authors: "Yi Luo, Yike Guo, Wenxuan Li, Zongwei Zhou, Rui Zhang, Kai Ding"
+  venue: "AAAI Conference on Artificial Intelligence"
+  year: 2027
+  note: "Innovative Applications of AI"
+  image:
+  links:
+    - { name: "arXiv", url: "https://arxiv.org/abs/2609.09477" }
+
+- title: "Multimodal Slice Interaction Network Enhanced by Transfer Learning for Precise Segmentation of Internal Gross Tumor Volume in Lung Cancer PET/CT Imaging"
+  url: "https://arxiv.org/abs/2509.22841"
+  authors: "Yi Luo, Yike Guo, Hamed Hooshangnejad, Rui Zhang, Xue Feng, Quan Chen, Wil Ngwa, Zongwei Zhou, Kai Ding"
+  venue: "IEEE International Conference on Healthcare Informatics (ICHI)"
+  year: 2026
+  image:
+  links:
+    - { name: "arXiv", url: "https://arxiv.org/abs/2509.22841" }
+
+- title: "Scale-Aware Curriculum Learning for Data-Efficient Lung Nodule Detection with YOLOv11"
+  url: "https://arxiv.org/abs/2510.26923"
+  authors: "Yi Luo, Yike Guo, Hamed Hooshangnejad, Zongwei Zhou, Kai Ding"
+  venue: "IEEE International Symposium on Biomedical Imaging (ISBI)"
+  year: 2026
+  image:
+  links:
+    - { name: "Paper", url: "https://doi.org/10.1109/ISBI61048.2026.11515949" }
+    - { name: "arXiv", url: "https://arxiv.org/abs/2510.26923" }
+
+- title: "From Sparse Radiologist Annotations to Precise Image-guided Interventions: An Efficient MedSAM2-enhanced Strategy for Lung Tumor Segmentation on 4D CT"
+  url: "https://dailybulletin.rsna.org/en/2025/mon/mon09"
+  authors: "Yi Luo, et al."
+  venue: "RSNA Annual Meeting"
+  year: 2025
+  note: "Scientific presentation, featured in RSNA Daily Bulletin"
+  image:
+  links:
+    - { name: "RSNA News", url: "https://dailybulletin.rsna.org/en/2025/mon/mon09" }
+
+- title: "Opportunities and Challenges in Lung Cancer Care in the Era of Large Language Models and Vision Language Models"
+  url: "https://doi.org/10.21037/tlcr-24-801"
+  authors: "Yi Luo, Hamed Hooshangnejad, Wilfred Ngwa, Kai Ding"
+  venue: "Translational Lung Cancer Research"
+  year: 2025
+  image:
+  links:
+    - { name: "Paper", url: "https://doi.org/10.21037/tlcr-24-801" }

@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Yi Luo"
-description              : "M.S.E Student in BME, JHU. Majoring in Biomedical Engineering."
+description              : "Yi Luo is a Ph.D. candidate at Johns Hopkins University working on AI for medicine."
 repository               : "loyee1123/loyee1123.github.io"
 google_scholar_stats_use_cdn : true
 
@@ -24,10 +24,11 @@ author:
   name             : "Yi Luo"
   avatar           : "images/Yi.jpg"
   bio              : "Johns Hopkins University"
+  cv               : # e.g. "files/CV.pdf"
   location         : "Baltimore, MD"
   employer         :
   pubmed           : 
-  googlescholar    : "https://scholar.google.com/citations?user=7chi4SMAAAAJ&hl=zh-CN"
+  googlescholar    : "https://scholar.google.com/citations?user=7chi4SMAAAAJ&hl=en"
   email            : "yluo62@jh.edu"
   researchgate     : # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
@@ -138,7 +139,7 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
-timezone: Asia/Shanghai # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+timezone: America/New_York # http://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins
